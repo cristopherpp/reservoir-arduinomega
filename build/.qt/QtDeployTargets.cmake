@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_ReservorioInteligente_FILE /home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/ReservorioInteligente)
+set(__QT_DEPLOY_TARGET_ReservorioInteligente_TYPE EXECUTABLE)

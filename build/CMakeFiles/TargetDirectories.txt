@@ -1,0 +1,5 @@
+/home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/CMakeFiles/ReservorioInteligente.dir
+/home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/CMakeFiles/edit_cache.dir
+/home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/CMakeFiles/rebuild_cache.dir
+/home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/CMakeFiles/ReservorioInteligente_autogen_timestamp_deps.dir
+/home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/CMakeFiles/ReservorioInteligente_autogen.dir

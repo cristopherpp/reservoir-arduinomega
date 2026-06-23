@@ -1,0 +1,17 @@
+# ninja log v7
+3	268	1782231515988644212	ReservorioInteligente_autogen/timestamp	f533b0b2763ac6f9
+3	268	1782231515988644212	ReservorioInteligente_autogen/mocs_compilation.cpp	f533b0b2763ac6f9
+3	268	1782231515988644212	/home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/ReservorioInteligente_autogen/timestamp	f533b0b2763ac6f9
+3	268	1782231515988644212	/home/cristopher/Desktop/calculus-solid-volume/gui-cpp-mega/build/ReservorioInteligente_autogen/mocs_compilation.cpp	f533b0b2763ac6f9
+447	3484	1782231071392573583	CMakeFiles/ReservorioInteligente.dir/src/ReservoirMath.cpp.o	5e15f3ec9443cafa
+459	4230	1782231071403928810	CMakeFiles/ReservorioInteligente.dir/src/SimulationGenerator.cpp.o	39c83d73385017a6
+268	3144	1782231516002035177	CMakeFiles/ReservorioInteligente.dir/src/main.cpp.o	a8df81ab0a1cb261
+454	4544	1782231071398928892	CMakeFiles/ReservorioInteligente.dir/src/CsvLogger.cpp.o	6cbebe15614af718
+268	3348	1782231516000644016	CMakeFiles/ReservorioInteligente.dir/ReservorioInteligente_autogen/mocs_compilation.cpp.o	6c78c550642f2586
+447	4763	1782231071392962490	CMakeFiles/ReservorioInteligente.dir/src/MetricCard.cpp.o	cbb346ba1b53879f
+447	4992	1782231071392775238	CMakeFiles/ReservorioInteligente.dir/src/ReservoirViewWidget.cpp.o	8736e15ee5bbe32f
+447	5033	1782231071392666768	CMakeFiles/ReservorioInteligente.dir/src/SerialTelemetryClient.cpp.o	f0f6d46108c81ad2
+447	5170	1782231071392855658	CMakeFiles/ReservorioInteligente.dir/src/SparklineWidget.cpp.o	62bec54bff76001b
+268	3394	1782231516002117360	CMakeFiles/ReservorioInteligente.dir/src/MainWindow.cpp.o	d9fde201da65548
+3395	3740	1782231519127592740	ReservorioInteligente	7aa61f796198ff6
+269	3177	1782231516002358658	CMakeFiles/ReservorioInteligente.dir/src/FlowLayout.cpp.o	37598fc6b3efa431

@@ -83,8 +83,9 @@ QRectF ReservoirViewWidget::towerPlotRect() const
 void ReservoirViewWidget::drawBackground(QPainter &painter, const QRectF &rect)
 {
     QLinearGradient gradient(rect.topLeft(), rect.bottomRight());
-    gradient.setColorAt(0.0, QColor("#111827"));
-    gradient.setColorAt(1.0, QColor("#070B16"));
+    gradient.setColorAt(0.0, QColor("#10171A"));
+    gradient.setColorAt(0.52, QColor("#0B1112"));
+    gradient.setColorAt(1.0, QColor("#030607"));
     painter.setPen(QPen(QColor(Theme::Border), 1.0));
     painter.setBrush(gradient);
     painter.drawRoundedRect(rect, 22.0, 22.0);
@@ -117,10 +118,10 @@ void ReservoirViewWidget::drawTower(QPainter &painter, const QRectF &plot, doubl
 
     QLinearGradient shellGradient(plot.topLeft(), plot.bottomRight());
     shellGradient.setColorAt(0.0, QColor(255, 255, 255, 28));
-    shellGradient.setColorAt(0.5, QColor(34, 211, 238, 18));
+    shellGradient.setColorAt(0.5, QColor(66, 242, 232, 24));
     shellGradient.setColorAt(1.0, QColor(255, 255, 255, 10));
 
-    painter.setPen(QPen(QColor("#8BE7F5"), 2.2));
+    painter.setPen(QPen(QColor("#A6FFF1"), 2.2));
     painter.setBrush(shellGradient);
     painter.drawPath(towerPath);
 
@@ -151,16 +152,16 @@ void ReservoirViewWidget::drawWater(QPainter &painter, const QRectF &plot, doubl
     waterPath.closeSubpath();
 
     QLinearGradient waterGradient(plot.topLeft(), plot.bottomLeft());
-    waterGradient.setColorAt(0.0, QColor(34, 211, 238, 205));
-    waterGradient.setColorAt(0.55, QColor(14, 165, 233, 180));
-    waterGradient.setColorAt(1.0, QColor(8, 47, 73, 230));
+    waterGradient.setColorAt(0.0, QColor(157, 255, 87, 205));
+    waterGradient.setColorAt(0.45, QColor(66, 242, 232, 178));
+    waterGradient.setColorAt(1.0, QColor(9, 74, 62, 232));
     painter.setPen(Qt::NoPen);
     painter.setBrush(waterGradient);
     painter.drawPath(waterPath);
 
     const QPointF leftSurface = profilePoint(hWater, false, plot, maxRadius);
     const QPointF rightSurface = profilePoint(hWater, true, plot, maxRadius);
-    painter.setPen(QPen(QColor("#ECFEFF"), 2.0));
+    painter.setPen(QPen(QColor("#E7FFF9"), 2.0));
     painter.drawLine(leftSurface, rightSurface);
 
     QRadialGradient highlight((leftSurface + rightSurface) / 2.0, std::max(20.0, rightSurface.x() - leftSurface.x()));
@@ -176,7 +177,7 @@ void ReservoirViewWidget::drawScale(QPainter &painter, const QRectF &plot)
     painter.setFont(QWidget::font());
     for (double h : {0.0, 5.0, 10.0, 15.0}) {
         const double y = plot.bottom() - (h / ReservoirMath::TankHeightCm) * plot.height();
-        painter.setPen(QPen(QColor("#334155"), 1.0, Qt::DashLine));
+        painter.setPen(QPen(QColor("#315048"), 1.0, Qt::DashLine));
         painter.drawLine(QPointF(plot.left() - 10.0, y), QPointF(plot.right() + 10.0, y));
         painter.setPen(QColor(Theme::Muted));
         painter.drawText(QRectF(plot.left() - 48.0, y - 10.0, 40.0, 20.0), Qt::AlignRight | Qt::AlignVCenter, QStringLiteral("%1 cm").arg(h, 0, 'f', 0));
@@ -186,23 +187,23 @@ void ReservoirViewWidget::drawScale(QPainter &painter, const QRectF &plot)
 void ReservoirViewWidget::drawSensor(QPainter &painter, const QRectF &plot)
 {
     const QRectF sensorRect(plot.center().x() - 34.0, plot.top() - 50.0, 68.0, 26.0);
-    painter.setPen(QPen(QColor("#94A3B8"), 1.2));
-    painter.setBrush(QColor("#1E293B"));
+    painter.setPen(QPen(QColor("#7EA89A"), 1.2));
+    painter.setBrush(QColor("#172421"));
     painter.drawRoundedRect(sensorRect, 6.0, 6.0);
-    painter.setBrush(QColor("#0B1020"));
+    painter.setBrush(QColor("#030607"));
     painter.drawEllipse(QPointF(sensorRect.left() + 22.0, sensorRect.center().y()), 7.0, 7.0);
     painter.drawEllipse(QPointF(sensorRect.right() - 22.0, sensorRect.center().y()), 7.0, 7.0);
 
     const double yWater = plot.bottom() - (m_displayedHeight / ReservoirMath::TankHeightCm) * plot.height();
-    painter.setPen(QPen(QColor("#FDE68A"), 1.4, Qt::DashLine));
+    painter.setPen(QPen(QColor("#F4D35E"), 1.4, Qt::DashLine));
     painter.drawLine(QPointF(sensorRect.center().x(), sensorRect.bottom()), QPointF(sensorRect.center().x(), yWater));
 }
 
 void ReservoirViewWidget::drawTextOverlay(QPainter &painter, const QRectF &rect)
 {
     const QRectF box(rect.right() - 154.0, rect.top() + 88.0, 126.0, 132.0);
-    painter.setPen(QPen(QColor("#243244"), 1.0));
-    painter.setBrush(QColor(5, 10, 20, 180));
+    painter.setPen(QPen(QColor("#315048"), 1.0));
+    painter.setBrush(QColor(3, 6, 7, 190));
     painter.drawRoundedRect(box, 14.0, 14.0);
 
     painter.setPen(QColor(Theme::Muted));

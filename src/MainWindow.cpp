@@ -195,6 +195,7 @@ QWidget *MainWindow::buildMainPanels()
     m_cardsLayout->setVerticalSpacing(18);
 
     m_heightCard = makeCard(QStringLiteral("Altura actual"), QStringLiteral("cm"));
+    m_distanceCard = makeCard(QStringLiteral("Distancia sensor"), QStringLiteral("cm"));
     m_volumeCard = makeCard(QStringLiteral("Volumen actual"), QStringLiteral("mL"));
     m_capacityCard = makeCard(QStringLiteral("Capacidad total"), QStringLiteral("mL"));
     m_percentCard = makeCard(QStringLiteral("Porcentaje de llenado"), QStringLiteral("%"));
@@ -203,7 +204,7 @@ QWidget *MainWindow::buildMainPanels()
     m_areaCard = makeCard(QStringLiteral("Área transversal A(h)"), QStringLiteral("cm²"));
     m_stateCard = makeCard(QStringLiteral("Estado del sistema"), QString());
 
-    m_metricCards = {m_heightCard, m_volumeCard, m_capacityCard, m_percentCard, m_flowCard, m_overflowCard, m_areaCard, m_stateCard};
+    m_metricCards = {m_heightCard, m_distanceCard, m_volumeCard, m_capacityCard, m_percentCard, m_flowCard, m_overflowCard, m_areaCard, m_stateCard};
     rebuildCardGrid(2);
     m_mainSplitter->addWidget(cardsFrame);
 
@@ -248,7 +249,7 @@ QWidget *MainWindow::buildMathPanel()
 
     auto *separator = new QFrame(frame);
     separator->setFrameShape(QFrame::HLine);
-    separator->setStyleSheet(QStringLiteral("color: #1F2937; background: #1F2937;"));
+    separator->setStyleSheet(QStringLiteral("color: #29413A; background: #29413A;"));
     layout->addWidget(separator);
 
     auto *liveTitle = new QLabel(QStringLiteral("Sustitución en tiempo real"), frame);
@@ -287,7 +288,7 @@ QWidget *MainWindow::buildBottomPanel()
     m_heightSpark->setAccentColor(QColor(Theme::Cyan));
     m_volumeSpark->setAccentColor(QColor(Theme::Green));
     m_flowSpark->setAccentColor(QColor(Theme::Orange));
-    m_percentSpark->setAccentColor(QColor("#A7F3D0"));
+    m_percentSpark->setAccentColor(QColor("#C8FF8A"));
 
     m_sparklines = {m_heightSpark, m_volumeSpark, m_flowSpark, m_percentSpark};
     rebuildSparklineGrid(4);
@@ -508,7 +509,7 @@ void MainWindow::appendRawLine(const QString &line)
     if (!m_console) {
         return;
     }
-    m_console->append(QStringLiteral("<span style='color:#93C5FD'>SER</span> %1").arg(line.toHtmlEscaped()));
+    m_console->append(QStringLiteral("<span style='color:#42F2E8'>SER</span> %1").arg(line.toHtmlEscaped()));
     if (m_console->document()->blockCount() > 140) {
         QTextCursor cursor(m_console->document());
         cursor.movePosition(QTextCursor::Start);
@@ -524,7 +525,7 @@ void MainWindow::appendParseError(const QString &message)
     if (!m_console) {
         return;
     }
-    m_console->append(QStringLiteral("<span style='color:#FBBF24'>SIS</span> %1").arg(message.toHtmlEscaped()));
+    m_console->append(QStringLiteral("<span style='color:#F4D35E'>SIS</span> %1").arg(message.toHtmlEscaped()));
     m_console->verticalScrollBar()->setValue(m_console->verticalScrollBar()->maximum());
 }
 
@@ -556,11 +557,12 @@ void MainWindow::updateMetrics(const TelemetrySample &sample)
     const QString state = sample.state.isEmpty() ? QStringLiteral("SENSOR_ERROR") : sample.state;
     const QString stateText = stateToSpanish(state);
 
-    for (MetricCard *card : {m_heightCard, m_volumeCard, m_capacityCard, m_percentCard, m_flowCard, m_overflowCard, m_areaCard, m_stateCard}) {
+    for (MetricCard *card : {m_heightCard, m_distanceCard, m_volumeCard, m_capacityCard, m_percentCard, m_flowCard, m_overflowCard, m_areaCard, m_stateCard}) {
         card->setState(state);
     }
 
     m_heightCard->setNumericValue(sample.heightCm, 2, QStringLiteral("Altura de agua calculada"));
+    m_distanceCard->setNumericValue(sample.distanceCm, 2, QStringLiteral("Lectura cruda del HC-SR04"));
     m_volumeCard->setNumericValue(sample.volumeMl, 1, QStringLiteral("Volumen por integración"));
     m_capacityCard->setNumericValue(sample.capacityMl, 2, QStringLiteral("Capacidad hiperbólica total"));
     m_percentCard->setNumericValue(sample.percent, 1, QStringLiteral("Porcentaje de llenado"));

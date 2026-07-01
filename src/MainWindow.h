@@ -85,6 +85,7 @@ private:
     QLabel *m_liveSubstitution = nullptr;
 
     MetricCard *m_heightCard = nullptr;
+    MetricCard *m_distanceCard = nullptr;
     MetricCard *m_volumeCard = nullptr;
     MetricCard *m_capacityCard = nullptr;
     MetricCard *m_percentCard = nullptr;

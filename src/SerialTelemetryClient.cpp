@@ -161,7 +161,7 @@ bool SerialTelemetryClient::parseLine(const QByteArray &line, TelemetrySample *s
             || jsonHasNumber(object, QStringLiteral("height"));
     }
 
-    sample->distanceCm = jsonNumber(object, {"distance_cm", "distance"});
+    sample->distanceCm = jsonNumber(object, {"distance_cm", "raw_distance_cm", "distance"});
     sample->heightCm = jsonNumber(object, {"height_cm", "height"});
     sample->volumeMl = jsonNumber(object, {"volume_ml", "vol_exact", "vol_num"});
     sample->capacityMl = jsonNumber(object, {"capacity_ml"});

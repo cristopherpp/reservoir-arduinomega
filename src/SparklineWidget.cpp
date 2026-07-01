@@ -95,7 +95,7 @@ void SparklineWidget::paintEvent(QPaintEvent *)
     painter.drawText(rect.adjusted(14.0, 10.0, -14.0, 0.0), Qt::AlignRight | Qt::AlignTop, label);
 
     const QRectF plot = rect.adjusted(14.0, 36.0, -14.0, -14.0);
-    painter.setPen(QPen(QColor("#1E293B"), 1.0));
+    painter.setPen(QPen(QColor("#20332E"), 1.0));
     for (int i = 1; i < 4; ++i) {
         const double y = plot.top() + plot.height() * i / 4.0;
         painter.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y));

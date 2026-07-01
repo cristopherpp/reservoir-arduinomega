@@ -5,7 +5,7 @@
 class ReservoirMath {
 public:
     static constexpr double TankHeightCm = 15.0;
-    static constexpr double DefaultSensorOffsetCm = 3.0;
+    static constexpr double DefaultSensorOffsetCm = 1.34;
     static constexpr double Pi = 3.14159265358979323846;
 
     static double clampHeight(double h);

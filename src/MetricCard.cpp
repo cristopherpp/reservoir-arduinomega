@@ -75,7 +75,7 @@ void MetricCard::applyStyle()
     const QString accent = m_accent.name();
     setStyleSheet(QStringLiteral(R"(
         QFrame#MetricCard {
-            background-color: #111827;
+            background-color: #10171A;
             border: 1px solid %1;
             border-radius: 18px;
         }
@@ -86,7 +86,8 @@ void MetricCard::applyStyle()
     )").arg(accent));
 
     m_valueLabel->setStyleSheet(QStringLiteral("color: %1; background: transparent; border: none;").arg(accent));
-    m_unitLabel->setStyleSheet(QStringLiteral("color: #9CA3AF; background: transparent; border: none;"));
-    m_titleLabel->setStyleSheet(QStringLiteral("color: #9CA3AF; background: transparent; border: none;"));
-    m_subtitleLabel->setStyleSheet(QStringLiteral("color: #9CA3AF; background: transparent; border: none;"));
+    const QString muted = QColor(Theme::Muted).name();
+    m_unitLabel->setStyleSheet(QStringLiteral("color: %1; background: transparent; border: none;").arg(muted));
+    m_titleLabel->setStyleSheet(QStringLiteral("color: %1; background: transparent; border: none;").arg(muted));
+    m_subtitleLabel->setStyleSheet(QStringLiteral("color: %1; background: transparent; border: none;").arg(muted));
 }

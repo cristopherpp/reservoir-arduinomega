@@ -4,19 +4,19 @@
 #include <QString>
 
 namespace Theme {
-inline constexpr const char *Background = "#0B1020";
-inline constexpr const char *Panel = "#111827";
-inline constexpr const char *PanelAlt = "#0F172A";
-inline constexpr const char *Border = "#1F2937";
-inline constexpr const char *Text = "#F9FAFB";
-inline constexpr const char *Muted = "#9CA3AF";
-inline constexpr const char *Cyan = "#22D3EE";
-inline constexpr const char *Green = "#34D399";
-inline constexpr const char *Yellow = "#FBBF24";
-inline constexpr const char *Orange = "#FB923C";
-inline constexpr const char *Red = "#F87171";
-inline constexpr const char *RedStrong = "#EF4444";
-inline constexpr const char *Gray = "#64748B";
+inline constexpr const char *Background = "#070B0D";
+inline constexpr const char *Panel = "#10171A";
+inline constexpr const char *PanelAlt = "#0C1214";
+inline constexpr const char *Border = "#29413A";
+inline constexpr const char *Text = "#EAF7F0";
+inline constexpr const char *Muted = "#93A79B";
+inline constexpr const char *Cyan = "#42F2E8";
+inline constexpr const char *Green = "#9DFF57";
+inline constexpr const char *Yellow = "#F4D35E";
+inline constexpr const char *Orange = "#FF9F1C";
+inline constexpr const char *Red = "#FF5C6C";
+inline constexpr const char *RedStrong = "#FF2E45";
+inline constexpr const char *Gray = "#6F7F78";
 
 inline QColor stateColor(const QString &state)
 {
@@ -36,7 +36,7 @@ inline QColor stateColor(const QString &state)
         return QColor(RedStrong);
     }
     if (state == "SENSOR_ERROR") {
-        return QColor("#FB7185");
+        return QColor("#FF7A90");
     }
     return QColor(Cyan);
 }
@@ -59,51 +59,51 @@ inline QString appStyleSheet()
             color: %5;
         }
         QPushButton {
-            background: #182235;
-            border: 1px solid #263449;
+            background: #14211F;
+            border: 1px solid #315048;
             border-radius: 10px;
             padding: 8px 12px;
             color: %2;
             font-weight: 700;
         }
         QPushButton:hover {
-            background: #22304A;
-            border-color: #334966;
+            background: #19302B;
+            border-color: #4D7569;
         }
         QPushButton:pressed {
-            background: #0E7490;
+            background: #156B63;
         }
         QPushButton[accent="true"] {
-            background: #0891B2;
-            border-color: #22D3EE;
-            color: #ECFEFF;
+            background: #0F6F62;
+            border-color: #42F2E8;
+            color: #E7FFF9;
         }
         QComboBox, QDoubleSpinBox {
-            background: #0F172A;
-            border: 1px solid #263449;
+            background: #0C1214;
+            border: 1px solid #315048;
             border-radius: 9px;
             padding: 6px 9px;
             color: %2;
         }
         QComboBox QAbstractItemView {
-            background: #111827;
-            selection-background-color: #0E7490;
-            border: 1px solid #263449;
+            background: #10171A;
+            selection-background-color: #156B63;
+            border: 1px solid #315048;
         }
         QTextEdit {
-            background: #050A14;
-            border: 1px solid #1F2937;
+            background: #030607;
+            border: 1px solid #29413A;
             border-radius: 12px;
-            color: #BFEAF3;
+            color: #C7F7E7;
             font-family: "JetBrains Mono", "Fira Code", monospace;
             font-size: 11px;
         }
         QScrollBar:vertical {
-            background: #0B1020;
+            background: #070B0D;
             width: 10px;
         }
         QScrollBar::handle:vertical {
-            background: #334155;
+            background: #315048;
             border-radius: 5px;
         }
     )").arg(Background, Text, Panel, Border, Muted);
